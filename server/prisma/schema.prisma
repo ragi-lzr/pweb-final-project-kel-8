@@ -1,3 +1,6 @@
+// Skema database Kantin Kejujuran (Prisma 7).
+// Perubahan file ini wajib lewat Pull Request yang di-review seluruh anggota.
+// URL database dibaca dari prisma.config.ts (DATABASE_URL di .env).
 
 generator client {
   provider = "prisma-client"
@@ -6,4 +9,103 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+enum Role {
+  BUYER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+// Person D
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  passwordHash String        @map("password_hash")
+  role         Role          @default(BUYER)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  orders       Order[]
+  activityLogs ActivityLog[]
+
+  @@map("users")
+}
+
+// Person A
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  description String?
+  products    Product[]
+
+  @@map("categories")
+}
+
+// Person A
+model Product {
+  id          Int         @id @default(autoincrement())
+  categoryId  Int         @map("category_id")
+  name        String
+  description String?
+  price       Int // rupiah
+  stock       Int         @default(0)
+  isActive    Boolean     @default(true) @map("is_active")
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+  category    Category    @relation(fields: [categoryId], references: [id])
+  orderItems  OrderItem[]
+
+  @@map("products")
+}
+
+// Person B (struktur) & Person C (aturan status)
+model Order {
+  id           Int           @id @default(autoincrement())
+  userId       Int           @map("user_id")
+  totalAmount  Int           @map("total_amount")
+  status       OrderStatus   @default(PENDING)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+  user         User          @relation(fields: [userId], references: [id])
+  items        OrderItem[]
+  activityLogs ActivityLog[]
+
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+// Person B - tabel penghubung many-to-many orders <-> products
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int     @map("order_id")
+  productId Int     @map("product_id")
+  quantity  Int
+  price     Int // harga saat checkout (snapshot)
+  subtotal  Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@unique([orderId, productId])
+  @@map("order_items")
+}
+
+// Person C
+model ActivityLog {
+  id        Int          @id @default(autoincrement())
+  orderId   Int          @map("order_id")
+  actorId   Int          @map("actor_id")
+  action    String // CHECKOUT, CONFIRM, COMPLETE, CANCEL
+  oldStatus OrderStatus? @map("old_status")
+  newStatus OrderStatus? @map("new_status")
+  createdAt DateTime     @default(now()) @map("created_at")
+  order     Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  actor     User         @relation(fields: [actorId], references: [id])
+
+  @@map("activity_logs")
 }

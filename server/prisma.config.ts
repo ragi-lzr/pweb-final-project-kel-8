@@ -6,6 +6,8 @@ export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
+    // Perintah untuk `npx prisma db seed`
+    seed: "node --experimental-strip-types --disable-warning=ExperimentalWarning prisma/seed.js",
   },
   datasource: {
     url: env("DATABASE_URL"),

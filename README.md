@@ -48,6 +48,29 @@ docs/      Project documentation
 - Purchase history
 - Sales dashboard
 
+## Getting Started
+
+Requirements: Node.js >= 22.12, PostgreSQL.
+
+```bash
+# Backend (http://localhost:5000)
+cd server
+cp .env.example .env        # fill in DATABASE_URL, JWT_SECRET, SEED_PASSWORD
+npm install                 # also runs `prisma generate`
+npx prisma migrate dev
+npx prisma db seed
+npm run dev
+```
+
+```bash
+# Frontend (http://localhost:5173)
+cd client
+npm install
+npm run dev
+```
+
+Demo accounts (password = `SEED_PASSWORD`): `admin@kantin.test` (ADMIN), `budi@kantin.test`, `sari@kantin.test` (BUYER).
+
 ## Team
 
 | Member | Responsibility |
