@@ -9,6 +9,7 @@
     "dev": "nodemon --exec \"node --experimental-strip-types --disable-warning=ExperimentalWarning\" src/server.js",
     "postinstall": "prisma generate",
     "test:d": "node scripts/uji-person-d.mjs",
+    "test:c": "node scripts/uji-person-c.mjs",
     "seed:demo-d": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/seed-demo-dashboard.mjs"
   },
   "keywords": [],
