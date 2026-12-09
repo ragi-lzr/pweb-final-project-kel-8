@@ -1,13 +1,13 @@
 import PageHeader from '../../components/PageHeader.jsx';
+import OrderListView from '../../components/orders/OrderListView.jsx';
 
-// Person C — Riwayat Pembelian
+// Person C - Riwayat Pembelian (buyer).
+// Backend sudah menyaring agar hanya pesanan milik buyer yang login yang terkirim.
 export default function OrderHistoryPage() {
-  // TODO Person C:
-  // - GET /orders (milik buyer) dengan filter status, tanggal, pagination
-  // - tampilkan tanggal, status, total; klik → /orders/:id
   return (
     <section>
-      <PageHeader title="Riwayat Pembelian" owner="Person C" />
+      <PageHeader title="Riwayat Pembelian" />
+      <OrderListView />
     </section>
   );
 }

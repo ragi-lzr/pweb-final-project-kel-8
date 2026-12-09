@@ -1,12 +1,12 @@
 import PageHeader from '../../../components/PageHeader.jsx';
+import OrderListView from '../../../components/orders/OrderListView.jsx';
 
-// Person C — Kelola Pesanan
+// Person C - Kelola Pesanan (admin). Semua pesanan, dengan pencarian & pengurutan.
 export default function AdminOrderListPage() {
-  // TODO Person C:
-  // - GET /orders (semua) dengan search, filter status & tanggal (dropdown status dari GET /orders/statuses), sort, pagination
   return (
     <section>
-      <PageHeader title="Kelola Pesanan" owner="Person C" />
+      <PageHeader title="Kelola Pesanan" />
+      <OrderListView showBuyer showSearch showSort />
     </section>
   );
 }
