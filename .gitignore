@@ -31,3 +31,6 @@ coverage/
 
 # Temporary files
 *.tmp
+
+# Prisma Client hasil generate (dibuat ulang otomatis saat npm install)
+server/generated/
