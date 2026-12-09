@@ -69,6 +69,9 @@ export default function OrderDetailPage() {
       setOrder(updated);
     } catch (err) {
       setActionError(err);
+      // 409 berarti status pesanan sudah diubah permintaan lain. Muat ulang detailnya
+      // supaya tombol yang tampil tidak menjanjikan aksi yang sudah pasti gagal.
+      if (err.status === 409) setReloadKey((key) => key + 1);
     } finally {
       setBusy(null);
     }
