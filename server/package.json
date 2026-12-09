@@ -10,6 +10,7 @@
     "postinstall": "prisma generate",
     "test:d": "node scripts/uji-person-d.mjs",
     "test:c": "node scripts/uji-person-c.mjs",
+    "test:b": "node scripts/uji-person-b.mjs",
     "seed:demo-d": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/seed-demo-dashboard.mjs"
   },
   "keywords": [],
