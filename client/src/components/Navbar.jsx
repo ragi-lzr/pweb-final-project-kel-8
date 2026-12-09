@@ -2,6 +2,7 @@
 // Menyembunyikan menu hanya soal tampilan; hak akses tetap dicek di backend.
 import { NavLink, useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext.jsx';
+import { useCart } from '../context/CartContext.jsx';
 
 const MENU = {
   GUEST: [
@@ -24,6 +25,7 @@ const MENU = {
 
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
+  const { totalItems } = useCart();
   const navigate = useNavigate();
 
   const links = MENU[user?.role ?? 'GUEST'];
@@ -48,6 +50,11 @@ export default function Navbar() {
               className={({ isActive }) => (isActive ? 'font-semibold text-emerald-700' : 'text-slate-600 hover:text-slate-900')}
             >
               {link.label}
+              {link.to === '/cart' && totalItems > 0 && (
+                <span className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-emerald-600 px-1.5 py-0.5 text-xs font-semibold text-white">
+                  {totalItems}
+                </span>
+              )}
             </NavLink>
           ))}
 
