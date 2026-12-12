@@ -1,8 +1,9 @@
 // Person D — navigasi berdasarkan role.
 // Menyembunyikan menu hanya soal tampilan; hak akses tetap dicek di backend.
-import { NavLink, useNavigate } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import { Orb } from './Window.jsx';
 
 const MENU = {
   GUEST: [
@@ -23,6 +24,14 @@ const MENU = {
   ],
 };
 
+// Menu aktif tampil seperti tombol aqua yang mengilap
+function linkClass({ isActive }) {
+  const base = 'rounded-full px-3.5 py-1 text-sm font-semibold transition';
+  return isActive
+    ? `${base} gloss bg-emerald-600 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.7),0_2px_6px_rgb(31_134_224/0.35)]`
+    : `${base} text-navy/75 hover:bg-white/80 hover:text-navy`;
+}
+
 export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const { totalItems } = useCart();
@@ -36,22 +45,22 @@ export default function Navbar() {
   }
 
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-        <span className="mr-auto font-bold text-emerald-700">Kantin Kejujuran</span>
+    <header className="gloss sticky top-0 z-20 border-b border-frame bg-[#e6f1fd]/95 backdrop-blur shadow-[0_4px_16px_rgb(70_110_200/0.12)]">
+      <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-1.5 gap-y-2 px-4 py-2.5">
+        <Link to="/" className="mr-auto flex items-center gap-2">
+          <Orb className="h-7 w-7" />
+          <span className="bg-gradient-to-b from-[#8fd4ff] via-[#1f86e0] to-[#0e4f9a] bg-clip-text font-display text-xl text-transparent">
+            Kantin Kejujuran
+          </span>
+        </Link>
 
         {/* Selama sesi diperiksa, menu belum ditampilkan agar tidak "berkedip" */}
         {!loading &&
           links.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              end={link.to === '/'}
-              className={({ isActive }) => (isActive ? 'font-semibold text-emerald-700' : 'text-slate-600 hover:text-slate-900')}
-            >
+            <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
               {link.label}
               {link.to === '/cart' && totalItems > 0 && (
-                <span className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-emerald-600 px-1.5 py-0.5 text-xs font-semibold text-white">
+                <span className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-hotpink px-1.5 text-xs font-bold text-white">
                   {totalItems}
                 </span>
               )}
@@ -59,12 +68,19 @@ export default function Navbar() {
           ))}
 
         {user && (
-          <div className="flex items-center gap-3 border-l border-slate-200 pl-4">
-            <span className="text-sm text-slate-500">
-              {user.name} <span className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">{user.role}</span>
+          <div className="ml-2 flex items-center gap-2">
+            {/* Kartu status ala aplikasi chat lama: titik hijau = sedang online */}
+            <span className="flex items-center gap-2 rounded-full border border-frame bg-white/80 py-1 pl-2 pr-3 text-xs">
+              <span className="h-2.5 w-2.5 rounded-full bg-grass shadow-[0_0_4px_#8fd94f]" />
+              <span className="font-semibold text-navy">{user.name}</span>
+              <span className="rounded-full bg-lilac/30 px-1.5 text-[10px] font-bold text-blue-800">{user.role}</span>
             </span>
-            <button type="button" onClick={handleLogout} className="text-sm font-medium text-red-600 hover:text-red-700">
-              Keluar
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="gloss rounded-full border border-hotpink/40 bg-hotpink px-3 py-1 text-sm font-semibold text-white shadow-[0_2px_6px_rgb(255_61_154/0.35)] hover:bg-magenta"
+            >
+              ✕ Keluar
             </button>
           </div>
         )}

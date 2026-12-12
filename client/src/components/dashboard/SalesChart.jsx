@@ -20,7 +20,7 @@ export default function SalesChart({ data }) {
           formatter={(value) => [formatRupiah(value), 'Omzet']}
           labelFormatter={(period, payload) => `${period} · ${payload?.[0]?.payload.orders ?? 0} order`}
         />
-        <Bar dataKey="revenue" fill="#059669" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+        <Bar dataKey="revenue" fill="#ff3d9a" radius={[8, 8, 0, 0]} isAnimationActive={false} />
       </BarChart>
     </ResponsiveContainer>
   );
