@@ -1,9 +1,16 @@
-// Person B — State keranjang belanja global (persisten di localStorage).
+// Person B — State keranjang belanja global (persisten di localStorage, terpisah per akun).
 // Person A cukup memanggil `const { addItem } = useCart()` lalu `addItem(product, qty)`
 // dari halaman Katalog atau Detail Produk.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useAuth } from './AuthContext.jsx';
 
+// Awalan kunci localStorage. Kunci aslinya per akun: kantin_cart_<userId>,
+// supaya keranjang Budi tidak terlihat saat Sari login di browser yang sama.
 export const CART_STORAGE_KEY = 'kantin_cart';
+
+function storageKeyFor(user) {
+  return user ? `${CART_STORAGE_KEY}_${user.id}` : null; // tamu: tidak disimpan
+}
 
 const CartContext = createContext(null);
 
@@ -27,9 +34,10 @@ function normalizeCartItem(raw) {
   };
 }
 
-function readStoredCart() {
+function readStoredCart(storageKey) {
+  if (!storageKey) return [];
   try {
-    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -40,15 +48,28 @@ function readStoredCart() {
 }
 
 export function CartProvider({ children }) {
-  const [items, setItems] = useState(readStoredCart);
+  const { user } = useAuth();
+  const storageKey = storageKeyFor(user);
+
+  const [loadedKey, setLoadedKey] = useState(storageKey);
+  const [items, setItems] = useState(() => readStoredCart(storageKey));
+
+  // Akun berganti (login, logout, ganti user) -> muat keranjang milik akun itu.
+  // Dilakukan saat render (bukan di useEffect) supaya keranjang akun lama
+  // tidak sempat tampil atau tersimpan ke kunci akun baru.
+  if (loadedKey !== storageKey) {
+    setLoadedKey(storageKey);
+    setItems(readStoredCart(storageKey));
+  }
 
   useEffect(() => {
+    if (!storageKey) return; // tamu atau sesi sedang dipulihkan: jangan menimpa apa pun
     try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      localStorage.setItem(storageKey, JSON.stringify(items));
     } catch {
       // Abaikan jika storage penuh atau tidak tersedia
     }
-  }, [items]);
+  }, [storageKey, items]);
 
   // Menambah produk ke keranjang. Menerima objek produk dari API ({ id, name, price, stock, category })
   // atau format item keranjang ({ productId, name, price, stock }).
