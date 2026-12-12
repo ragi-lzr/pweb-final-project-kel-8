@@ -4,6 +4,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../../context/AuthContext.jsx';
 import ErrorAlert from '../../components/ErrorAlert.jsx';
 import FormField, { toFieldErrors } from '../../components/FormField.jsx';
+import Window from '../../components/Window.jsx';
 
 // Halaman awal setelah login, berdasarkan role
 export function homePathFor(user) {
@@ -43,9 +44,14 @@ export default function LoginPage() {
   const fieldErrors = toFieldErrors(error?.errors);
 
   return (
-    <section className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold">Masuk</h1>
-      <p className="mb-6 text-sm text-slate-500">Masuk untuk berbelanja atau mengelola kantin.</p>
+    <section className="mx-auto max-w-md">
+      <Window title="Kantin Kejujuran — Masuk">
+      {/* Gelembung chat sapaan, ala aplikasi pesan lama */}
+      <p className="mb-1 text-xs font-semibold text-navy/80">Kantin Kejujuran berkata:</p>
+      <p className="mb-5 inline-block rounded-2xl rounded-tl-sm border border-[#bfe6a6] bg-gradient-to-b from-[#f2fde9] to-[#dbf5c8] px-4 py-2 text-sm text-navy">
+        Hai! Masuk dulu untuk berbelanja atau mengelola kantin ✦
+      </p>
+      <h1 className="mb-4 text-3xl">Masuk</h1>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         {error && <ErrorAlert error={{ message: error.message }} />}
@@ -84,6 +90,7 @@ export default function LoginPage() {
           Daftar
         </Link>
       </p>
+      </Window>
     </section>
   );
 }

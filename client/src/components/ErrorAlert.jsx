@@ -3,7 +3,7 @@
 export default function ErrorAlert({ error, onRetry }) {
   if (!error) return null;
   return (
-    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+    <div role="alert" className="rounded-2xl border border-hotpink/30 bg-pink-50/90 p-4 text-magenta shadow-[0_6px_16px_rgb(255_61_154/0.12)]">
       <p className="font-medium">{error.message}</p>
       {error.errors?.length > 0 && (
         <ul className="mt-2 list-disc pl-5 text-sm">

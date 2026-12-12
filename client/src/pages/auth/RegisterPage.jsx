@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate } from 'react-router';
 import { useAuth } from '../../context/AuthContext.jsx';
 import ErrorAlert from '../../components/ErrorAlert.jsx';
 import FormField, { toFieldErrors } from '../../components/FormField.jsx';
+import Window from '../../components/Window.jsx';
 import { homePathFor } from './LoginPage.jsx';
 
 export default function RegisterPage() {
@@ -39,9 +40,14 @@ export default function RegisterPage() {
   const fieldErrors = toFieldErrors(error?.errors);
 
   return (
-    <section className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold">Daftar Akun</h1>
-      <p className="mb-6 text-sm text-slate-500">Buat akun pembeli untuk mencatat belanjaan.</p>
+    <section className="mx-auto max-w-md">
+      <Window title="Kantin Kejujuran — Daftar">
+      {/* Gelembung chat sapaan, ala aplikasi pesan lama */}
+      <p className="mb-1 text-xs font-semibold text-navy/80">Kantin Kejujuran berkata:</p>
+      <p className="mb-5 inline-block rounded-2xl rounded-tl-sm border border-[#bfe6a6] bg-gradient-to-b from-[#f2fde9] to-[#dbf5c8] px-4 py-2 text-sm text-navy">
+        Halo, teman baru! Buat akun pembeli untuk mencatat belanjaanmu ✦
+      </p>
+      <h1 className="mb-4 text-3xl">Daftar Akun</h1>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         {error && <ErrorAlert error={{ message: error.message }} />}
@@ -73,6 +79,7 @@ export default function RegisterPage() {
           Masuk
         </Link>
       </p>
+      </Window>
     </section>
   );
 }

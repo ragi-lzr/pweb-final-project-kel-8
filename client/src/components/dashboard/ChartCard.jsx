@@ -1,10 +1,11 @@
-// Person D — bingkai kartu untuk grafik/tabel dashboard
+// Person D — bingkai untuk grafik/tabel dashboard, berbentuk "jendela".
+import Window from '../Window.jsx';
+
 export default function ChartCard({ title, subtitle, children }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <h2 className="font-semibold">{title}</h2>
-      {subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}
-      <div className="mt-4">{children}</div>
-    </div>
+    <Window title={title} bodyClassName="p-4">
+      {subtitle && <p className="text-xs text-navy/80">{subtitle}</p>}
+      <div className="mt-3">{children}</div>
+    </Window>
   );
 }

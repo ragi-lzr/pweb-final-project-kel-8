@@ -119,8 +119,8 @@ export default function DashboardPage() {
     <section className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Dashboard</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-3xl">Dashboard</h1>
+          <p className="text-sm text-navy/80">
             {updatedAt
               ? `Diperbarui pukul ${updatedAt.toLocaleTimeString('id-ID')} · otomatis tiap ${REFRESH_INTERVAL / 1000} detik`
               : 'Memuat data...'}
@@ -147,10 +147,10 @@ export default function DashboardPage() {
         summary && (
           <div className={`space-y-6 ${loading ? 'opacity-50' : ''}`}>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <StatCard label="Total transaksi" value={summary.totalOrders} hint="Semua status, sesuai filter" />
-              <StatCard label="Omzet" value={formatRupiah(summary.revenue)} hint="Dari order selesai" />
-              <StatCard label="Item terjual" value={summary.soldItems} hint="Dari order selesai" />
-              <StatCard label="Produk tersedia" value={summary.availableProducts} hint="Aktif & stok > 0" />
+              <StatCard label="Total transaksi" value={summary.totalOrders} hint="Semua status, sesuai filter" tone="aqua" />
+              <StatCard label="Omzet" value={formatRupiah(summary.revenue)} hint="Dari order selesai" tone="pink" />
+              <StatCard label="Item terjual" value={summary.soldItems} hint="Dari order selesai" tone="lilac" />
+              <StatCard label="Produk tersedia" value={summary.availableProducts} hint="Aktif & stok > 0" tone="grass" />
             </div>
 
             {!hasOrders ? (
