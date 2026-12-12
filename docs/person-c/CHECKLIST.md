@@ -5,7 +5,7 @@ Centang (`[x]`) hanya jika sudah diuji, bukan sekadar ditulis.
 ## Kesepakatan tim
 
 - [ ] Tabel transisi status disetujui kelompok (lihat README.md bagian "Aturan transisi status")
-- [ ] Disepakati: admin boleh membatalkan pesanan CONFIRMED
+- [x] Disepakati: admin boleh membatalkan pesanan CONFIRMED
 - [ ] Disepakati: buyer hanya boleh membatalkan saat PENDING
 - [x] Nama filter tanggal (`from`, `to`) sama dengan dashboard Person D
 - [ ] Person B memastikan stok dikurangi saat checkout (dasar aturan pengembalian stok)

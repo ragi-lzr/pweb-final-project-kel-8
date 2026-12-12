@@ -48,11 +48,10 @@ ada aturan yang ditulis dua kali.
 | CONFIRMED | CANCELLED | Admin saja | dikembalikan |
 | COMPLETED atau CANCELLED | apa pun | tidak boleh | tidak ada perubahan |
 
-**Belum disepakati tim.** Dua baris berikut adalah usulan Person C dan perlu
-dikonfirmasi saat rapat kelompok:
+Status kesepakatan tim untuk dua aturan usulan Person C:
 
-1. Admin boleh membatalkan pesanan yang sudah CONFIRMED.
-2. Buyer hanya boleh membatalkan selama status masih PENDING.
+1. Admin boleh membatalkan pesanan yang sudah CONFIRMED: **sudah disepakati**.
+2. Buyer hanya boleh membatalkan selama status masih PENDING: belum dikonfirmasi.
 
 Kalau kelompok memutuskan lain, yang diubah cukup tabel `STATUS_ACTIONS` di
 `orders.rules.js`. Backend dan tombol di frontend otomatis ikut.
