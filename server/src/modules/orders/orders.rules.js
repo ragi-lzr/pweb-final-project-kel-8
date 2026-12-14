@@ -20,9 +20,6 @@ export const STATUS_ACTIONS = {
   },
   CANCEL: {
     to: 'CANCELLED',
-    // Disepakati tim: admin boleh membatalkan pesanan PENDING maupun CONFIRMED.
-    // Buyer hanya PENDING (belum dikonfirmasi tim).
-    // Lihat docs/person-c/README.md bagian "Aturan transisi status".
     from: { ADMIN: ['PENDING', 'CONFIRMED'], BUYER: ['PENDING'] },
   },
 };
